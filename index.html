@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Overdrive 3.0 - StudyHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navy Header -->
+  <div class="navbar">
+    <div>
+      <h2>Overdrive 3.0 - StudyHub</h2>
+      <p>LPU CSE326 Collaborative Learning Portal</p>
+    </div>
+    <div class="user-box">
+      <input type="text" id="studentName" placeholder="Your Name" onchange="saveStudent()">
+      <input type="text" id="studentId" placeholder="Reg ID (e.g., 12624019)" onchange="saveStudent()">
+    </div>
+  </div>
+
+  <!-- 4 Top Stat Boxes -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <h2 id="totalCount">0</h2>
+      <p>Total Discussions</p>
+    </div>
+    <div class="stat-card">
+      <h2 id="solvedCount">0</h2>
+      <p>Doubts Solved</p>
+    </div>
+    <div class="stat-card">
+      <h2 id="openCount">0</h2>
+      <p>Open Questions</p>
+    </div>
+    <div class="stat-card">
+      <h2>4</h2>
+      <p>Active Study Groups</p>
+    </div>
+  </div>
+
+  <!-- Main Two-Column Content -->
+  <div class="container">
+    <!-- Left Sidebar -->
+    <div class="sidebar">
+      <div class="panel">
+        <h3>Study Groups</h3>
+        <button class="group-btn active" onclick="setGroup('All', this)">All Study Groups</button>
+        <button class="group-btn" onclick="setGroup('CSE326', this)">CSE326 - Internet Prog.</button>
+        <button class="group-btn" onclick="setGroup('INT108', this)">INT108 - Python</button>
+        <button class="group-btn" onclick="setGroup('MTH165', this)">MTH165 - Engineering Math</button>
+        <button class="group-btn" onclick="setGroup('ECE120', this)">ECE120 - Electronics</button>
+
+        <div class="rules-box">
+          <b>Group Rules</b>
+          <ul>
+            <li>Enter your Name and Reg ID above</li>
+            <li>Select the right subject tag</li>
+            <li>Upvote helpful explanations</li>
+            <li>Mark your doubt solved once answered</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Main Feed -->
+    <div class="feed-area">
+      <!-- Create New Discussion Box -->
+      <div class="panel">
+        <h3>Start a New Study Discussion</h3>
+        <form onsubmit="publishPost(event)">
+          <div class="form-row">
+            <div class="form-col">
+              <label>Select Subject Group</label>
+              <select id="postSubject">
+                <option value="CSE326">CSE326 - Internet Programming</option>
+                <option value="INT108">INT108 - Python</option>
+                <option value="MTH165">MTH165 - Engineering Math</option>
+                <option value="ECE120">ECE120 - Electronics</option>
+              </select>
+            </div>
+            <div class="form-col">
+              <label>Question / Topic Title</label>
+              <input type="text" id="postTitle" placeholder="e.g., How to center a div using Flexbox?" required>
+            </div>
+          </div>
+
+          <label>Detailed Explanation / Code Snippet</label>
+          <textarea id="postBody" rows="3" placeholder="Write your question or share study notes with your group..." required></textarea>
+
+          <button type="submit" class="btn-blue">Publish Discussion</button>
+        </form>
+      </div>
+
+      <!-- Search, Status & Sort Bar -->
+      <div class="toolbar">
+        <input type="text" id="searchBox" onkeyup="renderFeed()" placeholder="Search topics or keywords...">
+        <select id="statusFilter" onchange="renderFeed()">
+          <option value="All">Show: All Status</option>
+          <option value="Solved">Solved Only</option>
+          <option value="Open">Open Only</option>
+        </select>
+        <button type="button" class="btn-light" onclick="toggleSort()" id="sortBtn">Sort by: Newest</button>
+      </div>
+
+      <!-- Posts Container -->
+      <div id="postsList"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Developed by Team Overdrive 3.0 (12624019, 12622287, 12623058) | CSE326 CA1 Project
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
